@@ -1,0 +1,29 @@
+{
+  "name": "WEMU - QEMU in the Browser",
+  "short_name": "WEMU",
+  "description": "Run QEMU virtual machines in your browser with persistent storage, mobile touch support, and swap",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1e1e1e",
+  "theme_color": "#1e1e1e",
+  "orientation": "landscape-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["developer", "utilities"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "New VM",
+      "short_name": "New",
+      "description": "Create a new virtual machine",
+      "url": "/?new=true",
+      "icons": [{ "src": "/favicon.svg", "sizes": "32x32" }]
+    }
+  ]
+}

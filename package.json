@@ -1,0 +1,35 @@
+{
+  "name": "wemu",
+  "version": "1.0.0",
+  "description": "WEMU - QEMU in the Browser with Persistent Storage, Mobile Touch Support, and Swap",
+  "main": "src/core/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "fetch-qemu": "node scripts/fetch-qemu.js",
+    "build-qemu": "node scripts/build-qemu.js"
+  },
+  "keywords": [
+    "qemu",
+    "webassembly",
+    "emulator",
+    "browser",
+    "virtualization"
+  ],
+  "author": "Oscalina",
+  "license": "MIT",
+  "dependencies": {
+    "idb": "^8.0.0",
+    "xterm": "^5.3.0",
+    "xterm-addon-fit": "^0.8.0",
+    "xterm-addon-web-links": "^0.9.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0",
+    "vitest": "^2.0.0",
+    "@types/node": "^22.0.0"
+  }
+}

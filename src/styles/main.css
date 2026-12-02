@@ -1,0 +1,472 @@
+/**
+ * WEMU Styles
+ * Main stylesheet for the WEMU application
+ */
+
+/* CSS Custom Properties */
+:root {
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #252526;
+  --bg-tertiary: #2d2d2d;
+  --fg-primary: #d4d4d4;
+  --fg-secondary: #858585;
+  --accent: #007acc;
+  --accent-hover: #0098ff;
+  --border: #3c3c3c;
+  --error: #f44747;
+  --success: #6a9955;
+  --warning: #dcdcaa;
+  --toolbar-bg: #333333;
+  --toolbar-btn-hover: #3e3e42;
+  --toolbar-btn-active: #007acc;
+  --scrollbar-track: #1e1e1e;
+  --scrollbar-thumb: #424242;
+  --scrollbar-thumb-hover: #4e4e4e;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--fg-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Main Layout */
+.wemu-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Toolbar */
+.wemu-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--toolbar-bg);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  height: 44px;
+  user-select: none;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+.toolbar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--fg-primary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.toolbar-btn:hover:not(:disabled) {
+  background: var(--toolbar-btn-hover);
+  border-color: var(--border);
+}
+
+.toolbar-btn:active:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.toolbar-btn.active {
+  background: var(--toolbar-btn-active);
+  border-color: var(--accent);
+  color: white;
+}
+
+.toolbar-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.toolbar-btn svg {
+  flex-shrink: 0;
+}
+
+/* Stats */
+.toolbar-stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--fg-secondary);
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+.toolbar-stats span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Main Content Area */
+.wemu-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Canvas Container */
+.wemu-canvas-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+#wemu-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#wemu-canvas.mouse-locked {
+  cursor: none;
+}
+
+/* Terminal Panel */
+.wemu-terminal-panel {
+  width: 400px;
+  min-width: 300px;
+  max-width: 600px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--toolbar-bg);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+}
+
+.terminal-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.terminal-action-btn {
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--fg-primary);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.terminal-action-btn:hover {
+  background: var(--toolbar-btn-hover);
+}
+
+#terminal-container {
+  flex: 1;
+  overflow: hidden;
+}
+
+/* xterm.js overrides */
+#terminal-container .xterm {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace !important;
+}
+
+#terminal-container .xterm-viewport {
+  background: var(--bg-primary) !important;
+}
+
+#terminal-container .xterm-cursor {
+  background: #ffffff !important;
+}
+
+#terminal-container .xterm-selection {
+  background: #264f78 !important;
+}
+
+/* Virtual Keyboard */
+.wemu-virtual-keyboard {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  padding: 8px;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 1000;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.wemu-virtual-keyboard.visible {
+  display: flex;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.keyboard-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--fg-primary);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: all 0.1s ease;
+}
+
+.keyboard-key:hover,
+.keyboard-key:active {
+  background: var(--toolbar-btn-hover);
+  border-color: var(--accent);
+}
+
+.keyboard-key:active {
+  transform: scale(0.95);
+}
+
+.keyboard-key.key-wide {
+  min-width: 60px;
+}
+
+.keyboard-key.key-modifier.modifier-active,
+.keyboard-key.key-modifier.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.keyboard-key.key-arrow {
+  min-width: 44px;
+}
+
+.keyboard-row.special-row {
+  justify-content: space-around;
+  padding: 4px 8px;
+}
+
+.keyboard-key.key-special {
+  min-width: 80px;
+  font-size: 11px;
+  padding: 0 12px;
+}
+
+/* Status Bar */
+.wemu-status {
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--fg-secondary);
+  background: var(--toolbar-bg);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wemu-status.loading {
+  color: var(--warning);
+}
+
+.wemu-status.ready {
+  color: var(--success);
+}
+
+.wemu-status.error {
+  color: var(--error);
+}
+
+.wemu-status.running {
+  color: var(--accent);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--scrollbar-track);
+}
+
+/* Fullscreen */
+.fullscreen #wemu-toolbar,
+.fullscreen .wemu-status {
+  display: none;
+}
+
+.fullscreen .wemu-virtual-keyboard {
+  display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .wemu-toolbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 6px;
+    gap: 6px;
+  }
+
+  .toolbar-group {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .toolbar-spacer {
+    display: none;
+  }
+
+  .toolbar-btn span {
+    display: none;
+  }
+
+  .toolbar-btn {
+    padding: 8px;
+  }
+
+  .wemu-terminal-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    width: 100%;
+    height: 50vh;
+    max-height: 50vh;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    z-index: 100;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .wemu-terminal-panel.visible {
+    transform: translateY(0);
+  }
+
+  .wemu-virtual-keyboard {
+    max-height: 60vh;
+  }
+
+  .keyboard-key {
+    min-width: 36px;
+    height: 36px;
+    font-size: 12px;
+  }
+}
+
+/* Touch optimizations */
+@media (pointer: coarse) {
+  .toolbar-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 14px;
+  }
+
+  .keyboard-key {
+    min-height: 48px;
+    min-width: 44px;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  :root {
+    --border: #555;
+    --toolbar-btn-hover: #444;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Print */
+@media print {
+  .wemu-toolbar,
+  .wemu-virtual-keyboard,
+  .wemu-status {
+    display: none !important;
+  }
+}

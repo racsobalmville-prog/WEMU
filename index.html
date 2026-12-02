@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="WEMU - QEMU in the Browser with Persistent Storage, Mobile Touch Support, and Swap">
+  <meta name="theme-color" content="#1e1e1e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WEMU">
+  <title>WEMU - QEMU in the Browser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+</head>
+<body>
+  <div class="wemu-app">
+    <!-- Toolbar -->
+    <div id="wemu-toolbar" class="wemu-toolbar" role="toolbar" aria-label="WEMU Controls"></div>
+
+    <!-- Main Content -->
+    <div class="wemu-main">
+      <!-- Canvas Container -->
+      <div class="wemu-canvas-container">
+        <canvas id="wemu-canvas" tabindex="0" aria-label="QEMU Display"></canvas>
+      </div>
+
+      <!-- Terminal Panel -->
+      <aside class="wemu-terminal-panel" id="terminal-panel" role="region" aria-label="Serial Console">
+        <div class="terminal-header">
+          <span>Serial Console</span>
+          <div class="terminal-actions">
+            <button class="terminal-action-btn" id="btn-clear-terminal" title="Clear Terminal">Clear</button>
+            <button class="terminal-action-btn" id="btn-toggle-terminal" title="Toggle Terminal">Hide</button>
+          </div>
+        </div>
+        <div id="terminal-container"></div>
+      </aside>
+    </div>
+
+    <!-- Virtual Keyboard -->
+    <div id="virtual-keyboard" class="wemu-virtual-keyboard" role="region" aria-label="Virtual Keyboard" aria-hidden="true"></div>
+
+    <!-- Status Bar -->
+    <div id="wemu-status" class="wemu-status" role="status" aria-live="polite">Initializing...</div>
+  </div>
+
+  <!-- Module Script -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
