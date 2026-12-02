@@ -92,9 +92,31 @@ export class WEMUApp {
 
       return this.qemu;
     } catch (error) {
+      // Don't re-throw if it's the "QEMU not built" error - let app continue in demo mode
+      if (error.message.includes('QEMU WASM not built')) {
+        this._setStatus('Demo Mode: QEMU WASM not built', 'warning');
+        this._initDemoMode();
+        return null;
+      }
       this._setStatus(`Error: ${error.message}`, 'error');
       throw error;
     }
+  }
+
+  _initDemoMode() {
+    // Initialize terminal only (no QEMU)
+    this.terminal = new TerminalUI({
+      container: document.getElementById(this.options.terminalContainerId),
+      qemu: null
+    });
+
+    // Initialize virtual keyboard
+    this.virtualKeyboard = new VirtualKeyboard({
+      container: document.getElementById(this.options.keyboardContainerId),
+      inputManager: null
+    });
+
+    this._enableToolbar();
   }
 
   _createUI() {
@@ -244,6 +266,15 @@ export class WEMUApp {
     const btnPause = document.getElementById('btn-pause');
     const btnStop = document.getElementById('btn-stop');
     const btnReset = document.getElementById('btn-reset');
+
+    // Demo mode - all VM control buttons disabled
+    if (!this.qemu) {
+      btnStart?.setAttribute('disabled', 'true');
+      btnPause?.setAttribute('disabled', 'true');
+      btnStop?.setAttribute('disabled', 'true');
+      btnReset?.setAttribute('disabled', 'true');
+      return;
+    }
 
     if (state === 'running') {
       btnStart?.setAttribute('disabled', 'true');

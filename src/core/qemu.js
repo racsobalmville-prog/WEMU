@@ -86,13 +86,53 @@ export class QEMUCore {
     }
 
     const wasmBytes = await response.arrayBuffer();
+
+    // Check if this is a valid QEMU WASM (has required exports)
+    // Minimal check: must have memory export
+    let module;
+    try {
+      module = await WebAssembly.compile(wasmBytes);
+    } catch (e) {
+      throw new Error('Invalid WASM binary: ' + e.message);
+    }
+
     const imports = this._getWASMImports();
 
-    const { instance, module } = await WebAssembly.instantiate(wasmBytes, imports);
+    // Check if module has required exports
+    const exports = WebAssembly.Module.exports(module);
+    const hasMemory = exports.some(e => e.kind === 'memory' && e.name === 'memory');
+
+    if (!hasMemory) {
+      // This is likely a placeholder - show helpful message
+      this._showPlaceholderError();
+      throw new Error('QEMU WASM not built. Run "npm run build-qemu" or download a pre-built QEMU WASM binary.');
+    }
+
+    const { instance } = await WebAssembly.instantiate(module, imports);
     this.instance = instance;
     this.module = module;
     this.memory = instance.exports.memory;
     this.heap = new Uint8Array(this.memory.buffer);
+  }
+
+  _showPlaceholderError() {
+    // Show user-friendly error in terminal
+    if (this.onOutput) {
+      this.onOutput('\r\n\x1b[33m╔══════════════════════════════════════════════════════════════╗\x1b[0m\r\n');
+      this.onOutput('\x1b[33m║  WEMU - QEMU WASM Not Built                                   ║\x1b[0m\r\n');
+      this.onOutput('\x1b[33m╠══════════════════════════════════════════════════════════════╣\x1b[0m\r\n');
+      this.onOutput('\x1b[33m║  The QEMU WebAssembly binary is not available.                ║\x1b[0m\r\n');
+      this.onOutput('\x1b[33m║                                                                ║\x1b[0m\r\n');
+      this.onOutput('\x1b[33m║  To fix this:                                                  ║\x1b[0m\r\n');
+      this.onOutput('\x1b[33m║  1. Install Emscripten: https://emscripten.org/docs/getting_  ║\x1b[0m\r\n');
+      this.onOutput('\x1b[33m║     started/downloads.html                                      ║\x1b[0m\r\n');
+      this.onOutput('\x1b[33m║  2. Run: npm run build-qemu                                    ║\x1b[0m\r\n');
+      this.onOutput('\x1b[33m║     (Takes 30-60 minutes, requires ~10GB disk)                ║\x1b[0m\r\n');
+      this.onOutput('\x1b[33m║  3. Or download pre-built binary to public/qemu/wasm/         ║\x1b[0m\r\n');
+      this.onOutput('\x1b[33m║                                                                ║\x1b[0m\r\n');
+      this.onOutput('\x1b[33m║  See public/qemu/wasm/README.md for details                   ║\x1b[0m\r\n');
+      this.onOutput('\x1b[33m╚══════════════════════════════════════════════════════════════╝\x1b[0m\r\n\r\n');
+    }
   }
 
   _getWASMImports() {
